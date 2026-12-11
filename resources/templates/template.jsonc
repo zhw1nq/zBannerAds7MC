@@ -1,0 +1,103 @@
+{
+  "BannerAds": {
+    // Enable or disable the entire plugin
+    "Enabled": true,
+    // Periodic chat advertisements (runs sequentially and loops back to start)
+    "ChatAds": {
+      "Enabled": true,
+      // Interval in seconds between chat broadcasts
+      "IntervalSeconds": 30.0,
+      // Minimum real (non-bot) online players required before broadcasting
+      "MinPlayers": 1,
+      // Prepend "prefix" from translations (en.jsonc / vn.jsonc) with 1 space
+      "ShowPrefix": true,
+      // Supported placeholders:
+      // {HOSTNAME}, {MAP}, {SERVER_IP}, {PLAYERS}, {MAXPLAYERS}, {BOTS},
+      // {ALIVE}, {DEAD}, {SPECTATORS}, {CT_PLAYERS}, {T_PLAYERS},
+      // {PLAYER_NAME}, {STEAMID}, {TEAM}, {PING}, {SCORE}, {MVPS},
+      // {TIME}, {DATE}, {DATETIME}
+      //
+      // Supported chat color tags (UPPERCASE):
+      // [WHITE], [DARKRED], [GREEN], [LIGHTYELLOW], [LIGHTBLUE], [OLIVE], [LIME],
+      // [RED], [LIGHTPURPLE], [PURPLE], [GREY], [YELLOW], [GOLD], [SILVER],
+      // [BLUE], [DARKBLUE], [BLUEGREY], [MAGENTA], [LIGHTRED], [ORANGE], [DEFAULT]
+      // Default fallback language is "en".
+      "Messages": [
+        {
+          "enabled": true,
+          "content": {
+            "en": "[WHITE]Join our Discord community for news, giveaways & support: [LIGHTBLUE]https://discord.gg/TbZSs5n8fn[DEFAULT]",
+            "vn": "[WHITE]Tham gia Discord cộng đồng để nhận thông báo, sự kiện & hỗ trợ: [LIGHTBLUE]https://discord.gg/TbZSs5n8fn[DEFAULT]"
+          }
+        },
+        {
+          "enabled": true,
+          "content": {
+            "en": "[GOLD]VIP/SVIP Support[DEFAULT] - Donate to support [GOLD]{HOSTNAME}[DEFAULT] server maintenance at [YELLOW]https://7-mau.com[DEFAULT]",
+            "vn": "[GOLD]VIP/SVIP Support[DEFAULT] - Donate ủng hộ chi phí duy trì server [GOLD]{HOSTNAME}[DEFAULT] tại [YELLOW]https://7-mau.com[DEFAULT]"
+          }
+        },
+        {
+          "enabled": true,
+          "content": {
+            "en": "[GREY]Map: [GOLD]{MAP}[GREY] | Online: [GREEN]{PLAYERS}[GREY]/[GOLD]{MAXPLAYERS}[GREY] (Alive: [LIME]{ALIVE}[GREY] | Spec: [SILVER]{SPECTATORS}[GREY])[DEFAULT]",
+            "vn": "[GREY]Map: [GOLD]{MAP}[GREY] | Online: [GREEN]{PLAYERS}[GREY]/[GOLD]{MAXPLAYERS}[GREY] (Còn sống: [LIME]{ALIVE}[GREY] | Spec: [SILVER]{SPECTATORS}[GREY])[DEFAULT]"
+          }
+        },
+        {
+          "enabled": true,
+          "content": {
+            "en": "[SILVER]Hi [GOLD]{PLAYER_NAME}[SILVER]! Team: [YELLOW]{TEAM}[SILVER] | Score: [LIME]{SCORE}[SILVER] | Ping: [LIGHTBLUE]{PING}ms[SILVER] | Time: [GOLD]{TIME}[DEFAULT]",
+            "vn": "[SILVER]Chào [GOLD]{PLAYER_NAME}[SILVER]! Phe: [YELLOW]{TEAM}[SILVER] | Điểm: [LIME]{SCORE}[SILVER] | Ping: [LIGHTBLUE]{PING}ms[SILVER] | Giờ: [GOLD]{TIME}[DEFAULT]"
+          }
+        },
+        {
+          "enabled": true,
+          "content": {
+            "en": "[GREEN]Play fair & keep chat friendly![DEFAULT] Need to report a player? Contact admins on Discord: [LIGHTBLUE]https://discord.gg/TbZSs5n8fn[DEFAULT] or using command [RED]!ditmeadmin[DEFAULT].",
+            "vn": "[GREEN]Chơi đẹp, tôn trọng mọi người![DEFAULT] Cần báo cáo vi phạm hoặc hỗ trợ, liên hệ Admin tại Discord: [LIGHTBLUE]https://discord.gg/TbZSs5n8fn[DEFAULT] hoặc dùng lệnh [RED]!ditmeadmin[DEFAULT]."
+          }
+        }
+      ]
+    },
+    // CenterHTML banners shown automatically when dead or spectating.
+    // Loops sequentially through Banners and restarts from the first item.
+    // Pauses automatically whenever the player has a Center Menu open, then resumes after they close it.
+    "DeathCenterAds": {
+      "Enabled": true,
+      // Each banner has its own "durationMs" (ms).
+      // - hasImage = true  -> reads "image" ({ "en": "...", "vn": "..." }) and renders <img src="..." /> (no "content" needed)
+      // - hasImage = false -> reads "content" ({ "en": "...", "vn": "..." }) using Panorama UI <span> (no <font> or style="")
+      // Default fallback language is "en".
+      "Banners": [
+        {
+          "enabled": true,
+          "hasImage": true,
+          "durationMs": 5000,
+          "imageWidth": 400,
+          "imageHeight": 88,
+          "image": {
+            "en": "https://4res.vhming.dev/en_2.png?v1",
+            "vn": "https://4res.vhming.dev/vn_2.png?v1"
+          }
+        },
+        {
+          "enabled": true,
+          "hasImage": true,
+          "durationMs": 5000,
+          "imageWidth": 400,
+          "imageHeight": 88,
+          "image": {
+            "en": "https://4res.vhming.dev/en_1.png",
+            "vn": "https://4res.vhming.dev/vn_1.png"
+          }
+        }
+      ]
+    },
+    // Admin / test command permissions (empty "" = allow everyone)
+    "Permissions": {
+      "Test": "admin.ads.test",
+      "Status": "admin.ads.status"
+    }
+  }
+}

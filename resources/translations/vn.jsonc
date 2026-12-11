@@ -1,0 +1,14 @@
+{
+  "prefix": "[GOLD]7MC [SILVER]»[DEFAULT]",
+  "command.player_only": "[RED]Lệnh này chỉ có thể sử dụng trong game.",
+  "command.no_permission": "[RED]Bạn không có quyền thực hiện lệnh này.",
+  "command.test_chat.sent": "[GREEN]Đã gửi thử chat ad (#[GOLD]{0}[GREEN]).",
+  "command.test_chat.empty": "[YELLOW]Chưa có chat ad nào được bật trong cấu hình.",
+  "command.test_center.sent": "[GREEN]Đã gửi thử CenterHTML banner (#[GOLD]{0}[GREEN], chế độ: [GOLD]{1}[GREEN], thời gian: [GOLD]{2}ms[GREEN]).",
+  "command.test_center.empty": "[YELLOW]Chưa có CenterHTML banner nào được bật trong cấu hình.",
+  "command.status.summary": "[SILVER]Trạng thái BannerAds: [GOLD]{0}[SILVER] | Chat ads: [GOLD]{1}[SILVER] (mỗi [GOLD]{2}s[SILVER]) | Death/Spec banners: [GOLD]{3}[DEFAULT].",
+  "command.status.enabled": "[GREEN]Đang bật",
+  "command.status.disabled": "[RED]Đang tắt",
+  "mode.image": "Ảnh",
+  "mode.content": "HTML Content"
+}

@@ -1,0 +1,14 @@
+{
+  "prefix": "[GOLD]7MC [SILVER]»[DEFAULT]",
+  "command.player_only": "[RED]This command can only be used in-game by a player.",
+  "command.no_permission": "[RED]You do not have permission to execute this command.",
+  "command.test_chat.sent": "[GREEN]Sent test chat ad (#[GOLD]{0}[GREEN]).",
+  "command.test_chat.empty": "[YELLOW]No enabled chat ads configured.",
+  "command.test_center.sent": "[GREEN]Sent test CenterHTML banner (#[GOLD]{0}[GREEN], mode: [GOLD]{1}[GREEN], duration: [GOLD]{2}ms[GREEN]).",
+  "command.test_center.empty": "[YELLOW]No enabled CenterHTML banners configured.",
+  "command.status.summary": "[SILVER]BannerAds status: [GOLD]{0}[SILVER] | Chat ads: [GOLD]{1}[SILVER] (every [GOLD]{2}s[SILVER]) | Death/Spec banners: [GOLD]{3}[DEFAULT].",
+  "command.status.enabled": "[GREEN]Enabled",
+  "command.status.disabled": "[RED]Disabled",
+  "mode.image": "Image",
+  "mode.content": "HTML Content"
+}
