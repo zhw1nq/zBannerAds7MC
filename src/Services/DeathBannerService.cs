@@ -56,9 +56,6 @@ public sealed class DeathBannerService : IDisposable
 
         _onClientDisconnected = OnClientDisconnected;
         _core.Event.OnClientDisconnected += _onClientDisconnected;
-#pragma warning disable CS0618
-        _core.MenusAPI.MenuClosed += OnMenuClosed;
-#pragma warning restore CS0618
         _configSubscription = _configMonitor.OnChange(OnConfigChanged);
 
         SyncAllPlayers();
@@ -215,49 +212,6 @@ public sealed class DeathBannerService : IDisposable
         StopPlayerSession(@event.PlayerId);
     }
 
-#pragma warning disable CS0618
-    private void OnMenuClosed(object? sender, MenuManagerEventArgs e)
-    {
-        if (_disposed || e.Player is not { } player || !player.IsValid || player.IsFakeClient)
-        {
-            return;
-        }
-
-        var playerId = player.PlayerID;
-        var steamId = player.SteamID;
-
-        _core.Scheduler.NextTick(() =>
-        {
-            if (_disposed)
-            {
-                return;
-            }
-
-            var config = _configMonitor.CurrentValue;
-            if (!config.Enabled || !config.DeathCenterAds.Enabled)
-            {
-                return;
-            }
-
-            var target = _core.PlayerManager.GetPlayer(playerId);
-            if (target is null || !ShouldShowBanner(target) || target.SteamID != steamId)
-            {
-                return;
-            }
-
-            if (HasOpenMenu(target))
-            {
-                return;
-            }
-
-            if (IsWaitingForMenuClose(playerId))
-            {
-                StartSession(playerId, steamId);
-            }
-        });
-    }
-#pragma warning restore CS0618
-
     private void SyncPlayerState(int playerId, ulong steamId)
     {
         if (_disposed)
@@ -393,14 +347,7 @@ public sealed class DeathBannerService : IDisposable
 
     private bool HasOpenMenu(IPlayer player)
     {
-        if (_core.Menu.GetSession(player) is { IsOpen: true })
-        {
-            return true;
-        }
-
-#pragma warning disable CS0618
-        return _core.MenusAPI.GetCurrentMenu(player) is not null;
-#pragma warning restore CS0618
+        return _core.Menu.GetSession(player) is { IsOpen: true };
     }
 
     private static bool ShouldShowBanner(IPlayer player)
@@ -560,9 +507,6 @@ public sealed class DeathBannerService : IDisposable
         _disposed = true;
         _configSubscription?.Dispose();
         _core.Event.OnClientDisconnected -= _onClientDisconnected;
-#pragma warning disable CS0618
-        _core.MenusAPI.MenuClosed -= OnMenuClosed;
-#pragma warning restore CS0618
         StopAllSessions();
 
         if (_deathHookGuid != Guid.Empty)
