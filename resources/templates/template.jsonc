@@ -1,27 +1,11 @@
 {
   "BannerAds": {
-    // Enable or disable the entire plugin
     "Enabled": true,
-    // Periodic chat advertisements (runs sequentially and loops back to start)
     "ChatAds": {
       "Enabled": true,
-      // Interval in seconds between chat broadcasts
       "IntervalSeconds": 30.0,
-      // Minimum real (non-bot) online players required before broadcasting
       "MinPlayers": 1,
-      // Prepend "prefix" from translations (en.jsonc / vn.jsonc) with 1 space
       "ShowPrefix": true,
-      // Supported placeholders:
-      // {HOSTNAME}, {MAP}, {SERVER_IP}, {PLAYERS}, {MAXPLAYERS}, {BOTS},
-      // {ALIVE}, {DEAD}, {SPECTATORS}, {CT_PLAYERS}, {T_PLAYERS},
-      // {PLAYER_NAME}, {STEAMID}, {TEAM}, {PING}, {SCORE}, {MVPS},
-      // {TIME}, {DATE}, {DATETIME}
-      //
-      // Supported chat color tags (UPPERCASE):
-      // [WHITE], [DARKRED], [GREEN], [LIGHTYELLOW], [LIGHTBLUE], [OLIVE], [LIME],
-      // [RED], [LIGHTPURPLE], [PURPLE], [GREY], [YELLOW], [GOLD], [SILVER],
-      // [BLUE], [DARKBLUE], [BLUEGREY], [MAGENTA], [LIGHTRED], [ORANGE], [DEFAULT]
-      // Default fallback language is "en".
       "Messages": [
         {
           "enabled": true,
@@ -60,15 +44,8 @@
         }
       ]
     },
-    // CenterHTML banners shown automatically when dead or spectating.
-    // Loops sequentially through Banners and restarts from the first item.
-    // Pauses automatically whenever the player has a Center Menu open, then resumes after they close it.
     "DeathCenterAds": {
       "Enabled": true,
-      // Each banner has its own "durationMs" (ms).
-      // - hasImage = true  -> reads "image" ({ "en": "...", "vn": "..." }) and renders <img src="..." /> (no "content" needed)
-      // - hasImage = false -> reads "content" ({ "en": "...", "vn": "..." }) using Panorama UI <span> (no <font> or style="")
-      // Default fallback language is "en".
       "Banners": [
         {
           "enabled": true,
@@ -94,7 +71,6 @@
         }
       ]
     },
-    // Admin / test command permissions (empty "" = allow everyone)
     "Permissions": {
       "Test": "admin.ads.test",
       "Status": "admin.ads.status"

@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using SwiftlyS2.Shared;
@@ -8,7 +8,7 @@ using zBannerAds7MC.Services;
 
 namespace zBannerAds7MC;
 
-[PluginMetadata(Id = "zBannerAds7MC", Version = "3.9.0", Name = "zBannerAds7MC", Author = "vhming", Description = "")]
+[PluginMetadata(Id = "zBannerAds7MC", Version = "4.0.0", Name = "zBannerAds7MC", Author = "vhming", Description = "")]
 public partial class zBannerAds7MC : BasePlugin
 {
     private ServiceProvider? _serviceProvider;
