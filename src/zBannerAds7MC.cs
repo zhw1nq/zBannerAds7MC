@@ -8,7 +8,7 @@ using zBannerAds7MC.Services;
 
 namespace zBannerAds7MC;
 
-[PluginMetadata(Id = "zBannerAds7MC", Version = "4.0.0", Name = "zBannerAds7MC", Author = "vhming", Description = "")]
+[PluginMetadata(Id = "zBannerAds7MC", Version = "4.1.0", Name = "zBannerAds7MC", Author = "vhming", Description = "")]
 public partial class zBannerAds7MC : BasePlugin
 {
     private ServiceProvider? _serviceProvider;
